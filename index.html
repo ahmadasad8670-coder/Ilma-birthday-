@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Ilma</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --glass: rgba(255, 255, 255, 0.15); }
+        
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top right, #ff9a9e, #fad0c4);
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; color: white; margin-bottom: 20px; }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input::placeholder { color: rgba(255,255,255,0.7); }
+
+        button {
+            padding: 15px 30px;
+            border-radius: 15px;
+            border: none;
+            background: white;
+            color: #ff758c;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        #reveal-area { display: none; color: white; }
+        .signature { font-size: 0.7rem; margin-top: 30px; opacity: 0.8; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <div id="unlock-area">
+            <h1>Hello!</h1>
+            <p style="color:white; margin-bottom: 20px;">Enter the secret name to continue:</p>
+            <input type="text" id="name-input" placeholder="Who is this for?">
+            <button onclick="checkName()">Access</button>
+        </div>
+
+        <div id="reveal-area">
+            <h1>Happy Birthday, Ilma! 🎂</h1>
+            <p>Today is all about you. May your year be as beautiful as your smile.</p>
+            <div class="signature">CREATED BY ASAD AHMAD</div>
+        </div>
+    </div>
+
+    <script>
+        function checkName() {
+            const input = document.getElementById('name-input').value.trim().toLowerCase();
+            if (input === "ilma") {
+                // UI Transition
+                document.getElementById('unlock-area').style.display = 'none';
+                document.getElementById('reveal-area').style.display = 'block';
+                
+                // Professional Confetti Effect
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ffffff', '#ff758c']
+                });
+            } else {
+                alert("Incorrect name, try again!");
+            }
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
